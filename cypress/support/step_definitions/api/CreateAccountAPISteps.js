@@ -1,16 +1,16 @@
-import { Given, When, Then } from "cypress-cucumber-preprocessor/steps";
+import { Given, When, Then, Before } from "cypress-cucumber-preprocessor/steps";
 import gerarUsuario from "../../data/generators/CadastroUsuario";
 import CreateUserAccountService from "../../pages/api/CreateUserAccountService";
+import CadastroUsuarioManager from "../../data/CadastroUsuarioManager"
 
-let usuario;
 let responseCriacaoUsuario;
 
 Given('que possuo dados válidos e dinâmicos para criação de usuário via API', () => {
-    usuario = gerarUsuario()
+    CadastroUsuarioManager.setUsuario(gerarUsuario());
 })
 
 When('envio a requisição para criar o usuário via API', () => {
-    CreateUserAccountService.criarUsuario(usuario).then((response) => {
+    CreateUserAccountService.criarUsuario(CadastroUsuarioManager.getUsuario()).then((response) => {
         responseCriacaoUsuario = response
     })
 })

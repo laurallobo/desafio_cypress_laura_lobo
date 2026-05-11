@@ -1,16 +1,15 @@
-import { Given, When, Then } from "cypress-cucumber-preprocessor/steps";
+import { Given, When, Then, Before } from "cypress-cucumber-preprocessor/steps";
 import LoginCadastroPage from "../../pages/ui/LoginCadastroPage"
 import gerarUsuario from "../../data/generators/CadastroUsuario";
-
-let usuario;
+import CadastroUsuarioManager from "../../data/CadastroUsuarioManager"
 
 When("realizo um novo cadastro de usuário", () => {
-    usuario = gerarUsuario()
-    LoginCadastroPage.cadastrarNovoUsuario(usuario)
-    LoginCadastroPage.preencherDadosDeNovoUsuarioEFinalizarCadastro(usuario)
+    CadastroUsuarioManager.setUsuario(gerarUsuario());
+    LoginCadastroPage.cadastrarNovoUsuario(CadastroUsuarioManager.getUsuario())
+    LoginCadastroPage.preencherDadosDeNovoUsuarioEFinalizarCadastro(CadastroUsuarioManager.getUsuario())
 })
 
-
 When("realizo login com credenciais validas", () => {
+    const usuario = CadastroUsuarioManager.getUsuario();
     LoginCadastroPage.realizarLogin(usuario)
 })
